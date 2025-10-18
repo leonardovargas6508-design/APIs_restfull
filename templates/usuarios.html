@@ -1,0 +1,30 @@
+<!-- ...existing code... -->
+{% extends "maestra.html" %}
+{% block titulo %}Usuarios{% endblock %}
+{% block contenido %}
+<h2 class="mb-4">Usuarios</h2>
+<table class="table table-striped">
+  <thead>
+    <tr><th>ID</th><th>Usuario</th><th>Acciones</th></tr>
+  </thead>
+  <tbody>
+    {% for u in usuarios %}
+    <tr>
+      <td>{{ u.id }}</td>
+      <td>{{ u.username }}</td>
+      <td>
+        {% if current_user and current_user.username == 'root' and u.id != current_user.id %}
+        <form action="{{ url_for('eliminar_usuario') }}" method="post" style="display:inline;">
+          <input type="hidden" name="id" value="{{ u.id }}">
+          <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar usuario?')">Eliminar</button>
+        </form>
+        {% else %}
+        <span class="text-muted">Sin permisos</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+<!-- ...existing code... -->

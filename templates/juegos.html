@@ -1,0 +1,36 @@
+<!-- ...existing code... -->
+{% extends "maestra.html" %}
+{% block titulo %}Listado{% endblock %}
+{% block contenido %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 m-0">Juegos</h1>
+    <a href="{{ url_for('formulario_agregar_juego') }}" class="btn btn-primary">Agregar juego</a>
+  </div>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th><th>Nombre</th><th>Descripción</th><th>Precio</th><th colspan="2">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for juego in juegos %}
+        <tr>
+          <td>{{ juego.id }}</td>
+          <td>{{ juego.nombre|capitalize }}</td>
+          <td>{{ juego.descripcion }}</td>
+          <td>${{ '%.2f'|format(juego.precio) }}</td>
+          <td>
+            <a href="{{ url_for('editar_juego', id=juego.id) }}" class="btn btn-sm btn-outline-secondary">Editar</a>
+          </td>
+          <td>
+            <form action="{{ url_for('eliminar_juego') }}" method="post" onsubmit="return confirm('¿Seguro que deseas eliminar este juego?');">
+              <input type="hidden" name="id" value="{{ juego.id }}">
+              <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
+<!-- ...existing code... -->

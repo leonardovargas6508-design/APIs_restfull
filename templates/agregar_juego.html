@@ -1,0 +1,25 @@
+<!-- ...existing code... -->
+{% extends "maestra.html" %}
+{% block titulo %}Agregar Juego{% endblock %}
+{% block contenido %}
+<h2 class="mb-4">Agregar Videojuego</h2>
+<form action="{{ url_for('guardar_juego') }}" method="post" class="row g-3">
+  <div class="col-md-6">
+    <label for="nombre" class="form-label">Nombre</label>
+    <input type="text" class="form-control" name="nombre" id="nombre" required>
+  </div>
+  <div class="col-md-6">
+    <label for="precio" class="form-label">Precio</label>
+    <input type="number" class="form-control" name="precio" id="precio" required step="0.01">
+  </div>
+  <div class="col-12">
+    <label for="descripcion" class="form-label">Descripción</label>
+    <textarea class="form-control" name="descripcion" id="descripcion" rows="3" required></textarea>
+  </div>
+  <div class="col-12">
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="{{ url_for('juegos') }}" class="btn btn-secondary">Cancelar</a>
+  </div>
+</form>
+{% endblock %}
+<!-- ...existing code... -->

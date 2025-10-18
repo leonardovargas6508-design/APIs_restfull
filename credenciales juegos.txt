@@ -1,0 +1,3 @@
+credenciales juegos
+usuario:root
+contraseña:root
