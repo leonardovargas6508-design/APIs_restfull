@@ -1,4 +1,3 @@
-# ...existing code...
 from models import Juego, db
 
 def insertar_juego(nombre, descripcion, precio):
@@ -29,4 +28,3 @@ def eliminar_juego(id):
         db.session.commit()
         return True
     return False
-# ...existing code...

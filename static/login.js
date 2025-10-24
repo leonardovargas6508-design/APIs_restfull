@@ -1,5 +1,5 @@
+// ...existing code...
 document.addEventListener('DOMContentLoaded', function () {
-  // toggle password visibility
   const toggleBtn = document.querySelector('.btn-toggle-pass');
   const passwordInput = document.querySelector('#password');
   if (toggleBtn && passwordInput) {
@@ -15,7 +15,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // autofocus username in modal when opened
   const registerModal = document.getElementById('registerModal');
   if (registerModal) {
     registerModal.addEventListener('shown.bs.modal', function () {
@@ -24,7 +23,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // simple client-side register validation (optional)
   const regForm = document.getElementById('registerForm');
   if (regForm) {
     regForm.addEventListener('submit', function (e) {
@@ -37,3 +35,4 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 });
+// ...existing code...

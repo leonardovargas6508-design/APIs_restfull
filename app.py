@@ -1,9 +1,10 @@
 # ...existing code...
 from flask import Flask, render_template, request, redirect, url_for, flash, session
 from models import db, Juego, Usuario
-import controlador_juegos
+import controllers as controlador_juegos
 from functools import wraps
 from werkzeug.security import generate_password_hash, check_password_hash
+from sqlalchemy.exc import DataError
 
 app = Flask(__name__, template_folder='templates', static_folder='static')
 app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:root@localhost/juegos'
@@ -30,18 +31,13 @@ def current_user():
 def inject_current_user():
     return {'current_user': current_user()}
 
+# Registro (permitir registro público)
 @app.route("/register", methods=["GET", "POST"])
 def register():
-    # permitir primer registro si no hay usuarios; después solo root puede crear
     puede_crear = (Usuario.query.count() == 0)
-    user = current_user()
     if request.method == "POST":
-        # backend valida permisos: si no puede crear, redirige
-        if not puede_crear and (not user or user.username != 'root'):
-            flash('Solo el administrador puede crear nuevos usuarios.')
-            return redirect(url_for('login'))
-        username = request.form["username"].strip()
-        password = request.form["password"]
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
         confirm = request.form.get("confirm_password", "")
         if not username or not password:
             flash("Usuario y contraseña obligatorios.")
@@ -52,9 +48,21 @@ def register():
         if Usuario.query.filter_by(username=username).first():
             flash("El usuario ya existe.")
             return redirect(url_for('register'))
-        u = Usuario(username=username, password=generate_password_hash(password))
+        hashed = generate_password_hash(password)
+        u = Usuario(username=username, password=hashed)
         db.session.add(u)
-        db.session.commit()
+        try:
+            db.session.commit()
+        except DataError as e:
+            db.session.rollback()
+            flash("Error al guardar usuario: la columna password es demasiado corta. Ejecuta alter_password_column.py")
+            print("DEBUG register DataError:", e)
+            return redirect(url_for('register'))
+        except Exception as e:
+            db.session.rollback()
+            flash("Error al crear usuario.")
+            print("DEBUG register error:", e)
+            return redirect(url_for('register'))
         flash("Usuario creado correctamente.")
         return redirect(url_for('login'))
     return render_template("register.html", puede_crear=puede_crear)
@@ -62,9 +70,12 @@ def register():
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
-        username = request.form["username"].strip()
-        password = request.form["password"]
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
         usuario = Usuario.query.filter_by(username=username).first()
+        print("DEBUG login - usuario encontrado:", bool(usuario))
+        if usuario:
+            print("DEBUG login - len(stored_hash) =", len(usuario.password))
         if usuario and check_password_hash(usuario.password, password):
             session['usuario_id'] = usuario.id
             flash("Sesión iniciada correctamente.")
@@ -93,9 +104,9 @@ def formulario_agregar_juego():
 @app.route("/guardar_juego", methods=["POST"])
 @login_required
 def guardar_juego():
-    nombre = request.form["nombre"]
-    descripcion = request.form["descripcion"]
-    precio = request.form["precio"]
+    nombre = request.form.get("nombre", "")
+    descripcion = request.form.get("descripcion", "")
+    precio = request.form.get("precio", "0")
     controlador_juegos.insertar_juego(nombre, descripcion, precio)
     flash("Juego agregado correctamente.")
     return redirect(url_for('juegos'))
@@ -112,10 +123,10 @@ def editar_juego(id):
 @app.route("/actualizar_juego", methods=["POST"])
 @login_required
 def actualizar_juego():
-    id = int(request.form["id"])
-    nombre = request.form["nombre"]
-    descripcion = request.form["descripcion"]
-    precio = request.form["precio"]
+    id = int(request.form.get("id", 0))
+    nombre = request.form.get("nombre", "")
+    descripcion = request.form.get("descripcion", "")
+    precio = request.form.get("precio", "0")
     if controlador_juegos.actualizar_juego(nombre, descripcion, precio, id):
         flash("Juego actualizado correctamente.")
     else:
@@ -125,14 +136,13 @@ def actualizar_juego():
 @app.route("/eliminar_juego", methods=["POST"])
 @login_required
 def eliminar_juego():
-    id = int(request.form["id"])
+    id = int(request.form.get("id", 0))
     if controlador_juegos.eliminar_juego(id):
         flash("Juego eliminado correctamente.")
     else:
         flash("Error al eliminar el juego.")
     return redirect(url_for('juegos'))
 
-# gestión de usuarios (solo root)
 @app.route("/usuarios")
 @login_required
 def usuarios():
