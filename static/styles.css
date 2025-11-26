@@ -1,109 +1,200 @@
-/* fondo degradado animado y estilo del card de login (mejorado) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
 :root{
-  --accent-1: #47207a;
-  --accent-2: #7f2fa3;
-  --accent-3: #e85a7a;
-  --card-bg: #ffffff;
+  --bg-grad-1: linear-gradient(135deg,#0f2027 0%,#203a43 50%,#2c5364 100%);
+  --card-grad: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  --accent: linear-gradient(90deg,#ff6a00,#ee0979);
+  --glass: rgba(255,255,255,0.06);
+  --muted: #cbd5e1;
 }
 
-/* Full hero background */
-.login-hero{
-  min-height: calc(100vh - 74px); /* considera navbar height */
-  display: grid;
-  grid-template-columns: 1fr 480px;
-  gap: 2rem;
-  align-items: center;
-  padding: 3rem;
-  background: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 50%, var(--accent-3) 100%);
-  background-size: 400% 400%;
-  animation: gradientShift 10s ease infinite;
+*{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;}
+html,body{height:100%;margin:0;background:var(--bg-grad-1);color:#eef2f7;}
+a{color:unset;text-decoration:none}
+
+/* Layout */
+.container{max-width:1140px;margin:0 auto;padding:1.25rem;}
+.navbar{
+  background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  padding:.6rem 0;
+  backdrop-filter: blur(6px);
+}
+.navbar .brand{
+  font-weight:700;color:#fff;display:flex;align-items:center;gap:.6rem;
+}
+.brand .logo{
+  width:36px;height:36px;border-radius:8px;background:var(--accent);box-shadow:0 6px 18px rgba(238,9,121,0.14);
+  display:inline-block;
 }
 
-/* left decorative panel */
-.login-hero__panel{
-  color: rgba(255,255,255,0.95);
-  padding: 3.5rem;
-  border-radius: 12px;
-  backdrop-filter: blur(4px);
-  transform: translateY(-6px);
+/* Hero */
+.hero{
+  display:grid;grid-template-columns:1fr 420px;gap:2rem;align-items:stretch;
+  padding:2.5rem 0;
 }
-.login-brand{
-  font-weight: 700;
-  font-size: 2.25rem;
-  letter-spacing: .6px;
-  margin-bottom: .25rem;
+.hero-card{
+  background: var(--card-grad); padding:2rem;border-radius:12px;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.6); border:1px solid rgba(255,255,255,0.03);
 }
-.login-sub{
-  opacity: .9;
-  font-size: .98rem;
+.hero-illustration{
+  border-radius:12px; overflow:hidden; height:420px; box-shadow:0 12px 30px rgba(2,6,23,0.6);
+  display:flex;align-items:center;justify-content:center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
 }
-
-/* center area that holds the card */
-.login-center{
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.hero-illustration img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
 }
 
-/* card */
-.login-card{
-  width: 100%;
-  max-width: 420px;
-  border-radius: 12px;
-  overflow: hidden;
-  transform: translateY(12px);
-  animation: cardEntrance .6s cubic-bezier(.2,.9,.3,1) both;
-  border: 0;
-  background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(250,250,250,0.98) 100%);
+/* Grid of games */
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.25rem;margin-top:1rem;
 }
-@keyframes cardEntrance{
-  from { opacity: 0; transform: translateY(28px) scale(.995); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,0.03);
+  transition:transform .22s ease, box-shadow .22s ease;
+  display:flex;flex-direction:column;height:100%;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(2,6,23,0.6);}
+
+/* Imagen de la tarjeta: altura fija sin distorsión */
+.card-image-wrapper{
+  width:100%;
+  height:160px;
+  overflow:hidden;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
 }
 
-/* inputs */
-.form-control{
-  border-radius: 8px;
-  border: 1px solid rgba(30,30,30,0.08);
-  box-shadow: none;
+.card-body{
+  padding:1rem;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+.card-title{font-weight:600;margin:0 0 .35rem;color:#fff;}
+.card-desc{
+  color:var(--muted);
+  font-size:.94rem;
+  margin-bottom:.75rem;
+  min-height:2.6em;
+  flex:1;
+}
+.card-meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:1rem;
+  margin-top:auto;
+}
+.card-meta .actions{
+  display:flex;
+  gap:.5rem;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+.card-meta .actions form{
+  margin:0;
+  display:inline-flex;
+}
+.card-meta .actions .btn{
+  padding:.45rem .7rem;
+  font-size:.9rem;
+  border-radius:8px;
+  white-space:nowrap;
 }
 
-/* password toggle button style inside input-group */
-.btn-toggle-pass{
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-  border-left: 1px solid rgba(30,30,30,0.06);
-  font-size: .9rem;
-  padding: .375rem .6rem;
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.55rem .9rem;border-radius:10px;
+  background:var(--accent);color:#fff;border:0;font-weight:600;cursor:pointer;box-shadow:0 10px 20px rgba(238,9,121,0.12);
+  transition: all .2s ease;
+}
+.btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 14px 26px rgba(238,9,121,0.18);
+}
+.btn-outline{
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.06);
+  color:var(--muted);
+}
+.btn-outline:hover{
+  border-color:rgba(255,255,255,0.15);
+  color:#fff;
 }
 
-/* responsive */
-@media (max-width: 900px){
-  .login-hero{
-    grid-template-columns: 1fr;
-    padding: 2rem;
+/* Forms */
+.form-panel{
+  max-width:420px;
+  margin:0 auto;
+  padding:1.6rem;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.03);
+}
+.form-panel h2{
+  color:#fff;
+  margin-bottom:1rem;
+}
+.form-panel label{
+  display:block;
+  color:var(--muted);
+  font-size:.9rem;
+  margin-bottom:.35rem;
+}
+.form-panel input, .form-panel textarea{
+  width:100%;
+  padding:.75rem;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.04);
+  background:rgba(255,255,255,0.02);
+  color:#fff;
+  margin-bottom:0.9rem;
+  transition: all .2s ease;
+}
+.form-panel input:focus, .form-panel textarea:focus{
+  outline:none;
+  border-color:rgba(238,9,121,0.4);
+  background:rgba(255,255,255,0.04);
+}
+
+/* Footer */
+.footer{
+  padding:2rem 0;
+  color:var(--muted);
+  text-align:center;
+  font-size:.9rem;
+  border-top:1px solid rgba(255,255,255,0.02);
+}
+
+/* Responsive */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:1rem}
+  .hero-illustration{height:260px}
+}
+
+@media (max-width:768px){
+  .card-meta{
+    flex-direction:column;
+    align-items:flex-start;
   }
-  .login-hero__panel{
-    display: none;
+  .card-meta .actions{
+    width:100%;
+    justify-content:flex-start;
   }
-  .login-card{
-    max-width: 520px;
-  }
-}
-
-@keyframes gradientShift {
-  0%{ background-position: 0% 50%; }
-  50%{ background-position: 100% 50%; }
-  100%{ background-position: 0% 50%; }
-}
-
-/* small helper for modal focus visuals */
-.modal .form-control:focus{
-  box-shadow: 0 0 0 .15rem rgba(34,144,255,0.12);
-  border-color: rgba(34,144,255,0.4);
-}
-
-/* keep existing small styles in case used elsewhere */
-.login-card .form-control{
-  border-radius: 6px;
 }

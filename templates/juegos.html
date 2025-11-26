@@ -1,36 +1,41 @@
-<!-- ...existing code... -->
 {% extends "maestra.html" %}
-{% block titulo %}Listado{% endblock %}
+{% block titulo %}Listado de juegos{% endblock %}
 {% block contenido %}
-  <div class="d-flex align-items-center justify-content-between mb-3">
-    <h1 class="h3 m-0">Juegos</h1>
-    <a href="{{ url_for('formulario_agregar_juego') }}" class="btn btn-primary">Agregar juego</a>
-  </div>
-  <table class="table table-striped">
-    <thead>
-      <tr>
-        <th>ID</th><th>Nombre</th><th>Descripción</th><th>Precio</th><th colspan="2">Acciones</th>
-      </tr>
-    </thead>
-    <tbody>
+<section class="hero">
+  <div class="hero-card">
+    <h1 style="margin:0 0 .5rem">Catálogo de videojuegos</h1>
+    <p style="color:var(--muted)">Explora, agrega y administra tu colección.</p>
+    <div class="grid">
       {% for juego in juegos %}
-        <tr>
-          <td>{{ juego.id }}</td>
-          <td>{{ juego.nombre|capitalize }}</td>
-          <td>{{ juego.descripcion }}</td>
-          <td>${{ '%.2f'|format(juego.precio) }}</td>
-          <td>
-            <a href="{{ url_for('editar_juego', id=juego.id) }}" class="btn btn-sm btn-outline-secondary">Editar</a>
-          </td>
-          <td>
-            <form action="{{ url_for('eliminar_juego') }}" method="post" onsubmit="return confirm('¿Seguro que deseas eliminar este juego?');">
-              <input type="hidden" name="id" value="{{ juego.id }}">
-              <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
-            </form>
-          </td>
-        </tr>
+      <article class="card">
+        <div class="card-image-wrapper">
+          <img src="{{ url_for('static', filename='uploads/' ~ juego.imagen) }}"
+               alt="{{ juego.nombre }}"
+               onerror="this.src='{{ url_for('static', filename='img/default.jpg') }}'">
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">{{ juego.nombre }}</h3>
+          <p class="card-desc">{{ juego.descripcion[:140] }}{% if juego.descripcion|length > 140 %}...{% endif %}</p>
+          <div class="card-meta">
+            <strong>${{ "%.2f"|format(juego.precio) }}</strong>
+            <div class="actions">
+              <a class="btn btn-outline" href="{{ url_for('editar_juego', id=juego.id) }}">Editar</a>
+              <form method="post" action="{{ url_for('eliminar_juego') }}">
+                <input type="hidden" name="id" value="{{ juego.id }}">
+                <button class="btn" type="submit">Eliminar</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </article>
       {% endfor %}
-    </tbody>
-  </table>
+    </div>
+  </div>
+
+  <div class="hero-illustration">
+    <img src="{{ url_for('static', filename='img/Hollow k.png') }}"
+         alt="Ilustración videojuegos"
+         style="width:100%;height:100%;object-fit:cover;object-position:center;">
+  </div>
+</section>
 {% endblock %}
-<!-- ...existing code... -->

@@ -1,0 +1,9 @@
+{% extends "maestra.html" %}
+{% block titulo %}Error 400 - Solicitud inválida{% endblock %}
+{% block contenido %}
+<div style="text-align:center;padding:3rem 0">
+  <h1 style="color:#ff6a00">Error 400</h1>
+  <p style="color:var(--muted);font-size:1.1rem">Solicitud inválida. Verifica los datos enviados.</p>
+  <a href="{{ url_for('juegos') }}" class="btn" style="margin-top:1rem">Volver al inicio</a>
+</div>
+{% endblock %}

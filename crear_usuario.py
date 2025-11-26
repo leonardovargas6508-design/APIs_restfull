@@ -1,19 +1,24 @@
+import sys
+import os
 from getpass import getpass
-from werkzeug.security import generate_password_hash
+
+# ensure project root on path
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 from app import app
 from models import db, Usuario
 
 def crear_usuario(username, password):
     with app.app_context():
-        # crea tablas si no existen
         db.create_all()
         if Usuario.query.filter_by(username=username).first():
-            print("Usuario ya existe.")
+            print(f"Usuario '{username}' ya existe.")
             return
-        u = Usuario(username=username, password=generate_password_hash(password))
+        u = Usuario(username=username)
+        u.password = password
         db.session.add(u)
         db.session.commit()
-        print(f"Usuario '{username}' creado (id={u.id}).")
+        print(f"Usuario '{username}' creado exitosamente.")
 
 if __name__ == "__main__":
     username = input("Usuario: ").strip()

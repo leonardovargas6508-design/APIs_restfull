@@ -1,0 +1,9 @@
+{% extends "maestra.html" %}
+{% block titulo %}Error 405 - Método no permitido{% endblock %}
+{% block contenido %}
+<div style="text-align:center;padding:3rem 0">
+  <h1 style="color:#ff6a00">Error 405</h1>
+  <p style="color:var(--muted);font-size:1.1rem">El método HTTP no está permitido para este endpoint.</p>
+  <a href="{{ url_for('juegos') }}" class="btn" style="margin-top:1rem">Volver al inicio</a>
+</div>
+{% endblock %}

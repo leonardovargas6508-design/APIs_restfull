@@ -1,26 +1,20 @@
 {% extends "maestra.html" %}
-{% block titulo %}Registrar usuario{% endblock %}
+{% block titulo %}Registrarse{% endblock %}
 {% block contenido %}
-<div class="row justify-content-center">
-  <div class="col-md-5">
-    <h2 class="mb-4">Registrar usuario</h2>
-    <form method="post">
+<div class="py-5">
+  <div class="form-panel mx-auto">
+    <h2 style="margin-top:0">Crear cuenta</h2>
+    <form method="post" action="{{ url_for('auth.register') }}">
       {{ form.hidden_tag() }}
-      <div class="mb-3">
-        {{ form.username.label(class="form-label") }}
-        {{ form.username(class="form-control") }}
-      </div>
-      <div class="mb-3">
-        {{ form.password.label(class="form-label") }}
-        {{ form.password(class="form-control") }}
-      </div>
-      <div class="mb-3">
-        {{ form.confirm_password.label(class="form-label") }}
-        {{ form.confirm_password(class="form-control") }}
-      </div>
-      <div>
-        {{ form.submit(class="btn btn-success") }}
-        <a href="{{ url_for('auth.login') }}" class="btn btn-link">Volver a login</a>
+      <label>Usuario</label>
+      {{ form.username(class="form-control", placeholder="usuario") }}
+      <label>Contraseña</label>
+      {{ form.password(class="form-control", placeholder="contraseña") }}
+      <label>Confirmar contraseña</label>
+      {{ form.password_confirm(class="form-control", placeholder="confirmar") }}
+      <div style="display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem">
+        <button class="btn" type="submit">Registrar</button>
+        <a class="btn btn-outline" href="{{ url_for('auth.login') }}">Iniciar sesión</a>
       </div>
     </form>
   </div>
